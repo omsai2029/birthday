@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday Baby 🎉</title>
+  <style>
+    body {
+      background: radial-gradient(circle, #ff9a9e, #fad0c4);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 60px;
+      margin-top: 60px;
+      animation: pop 1.5s infinite;
+    }
+
+    h2 {
+      font-size: 38px;
+      color: #fffacd;
+      margin-top: 10px;
+    }
+
+    p {
+      font-size: 26px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 22px;
+      border: none;
+      border-radius: 30px;
+      background: #ff6f91;
+      color: white;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .heart, .balloon {
+      position: fixed;
+      font-size: 30px;
+      animation: float 7s linear infinite;
+    }
+
+    @keyframes float {
+      0% { bottom: -10%; opacity: 1; }
+      100% { bottom: 110%; opacity: 0; }
+    }
+
+    #surprise {
+      display: none;
+      background: rgba(255,255,255,0.25);
+      padding: 30px;
+      border-radius: 20px;
+      margin: 40px;
+      min-height: 150px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FIRST LOOK -->
+  <h1>🎉 Happy Birthday, Baby 😘🎂💖</h1>
+  <h2>💙 NAME_HERE 💙</h2>
+
+  <p>Tap below for something special ✨</p>
+
+  <button onclick="startSurprise()">🎁 Tap for a Surprise</button>
+
+  <!-- SURPRISE BOX -->
+  <div id="surprise">
+    <p id="typewriter"></p>
+  </div>
+
+  <canvas id="fireworks"></canvas>
+
+  <script>
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 300);
+
+    // Floating balloons
+    setInterval(() => {
+      const balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.innerHTML = "🎈";
+      balloon.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 7000);
+    }, 500);
+
+    // ✍️ WRITE YOUR MESSAGE BELOW
+    const surpriseText = `
+Happy Birthday, baby 🎉🎂💖
+
+Wish you many more happy returns of the day, baby 🎉🎂💖😘
+I know you don’t really like all this and you’re not even excited about your birthday…
+but I AM 😄✨💫
+I’m excited about your whole existence 💖🥹
+Every little thing about you 🌟
+You are truly the best thing that has happened to me in these recent years 🫶💙✨
+I’ve never lied about anything I ever told you 🤍🌸
+Every word came straight from my heart 💖
+And the moments of us…
+I will never forget them 🫂💞🌈
+If there is another life, I really hope that
+everything we experienced together
+gets to repeat all over again 💫🌌💖
+You mean a lot to me… 💕
+And a lot means A LOT 🥹💙💙
+It’s honestly beyond your imagination 💖✨
+At last, once again,
+Happyyyy Birthdayyyy to you 🎉🎈🎂💖
+Enjoy your day, smile a lot, and stay the amazing person you are 😄🌸✨
+—
+By
+Your jaan 💗
+your bestie 🫶💫
+    `;
+
+    let i = 0;
+
+    function startSurprise() {
+      document.getElementById("surprise").style.display = "block";
+      startFireworks();
+      typeWriter();
+    }
+
+    function typeWriter() {
+      if (i < surpriseText.length) {
+        document.getElementById("typewriter").innerHTML +=
+          surpriseText.charAt(i) === "\n" ? "<br>" : surpriseText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+
+    // 🎆 Fireworks
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function startFireworks() {
+      for (let i = 0; i < 80; i++) {
+        setTimeout(createFirework, i * 60);
+      }
+    }
+
+    function createFirework() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height / 2;
+      for (let i = 0; i < 30; i++) {
+        ctx.fillStyle = `hsl(${Math.random()*360},100%,60%)`;
+        ctx.beginPath();
+        ctx.arc(
+          x + Math.random()*100 - 50,
+          y + Math.random()*100 - 50,
+          3,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+      }
+      setTimeout(() => ctx.clearRect(0,0,canvas.width,canvas.height), 800);
+    }
+  </script>
+
+</body>
+</html>
